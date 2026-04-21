@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PriceDeskLY</title>
-    <link rel="stylesheet" href="styles.css?v=20260421-24" />
+    <link rel="stylesheet" href="styles.css?v=20260421-27" />
   </head>
   <body>
     <section class="login-screen" id="loginScreen" aria-label="PriceDeskLY login">
@@ -183,20 +183,18 @@
         </div>
 
         <div class="chart-grid">
-          <section class="chart-panel">
-            <div class="section-head">
-              <h2>Cost by Bucket</h2>
-            </div>
-            <div id="bucketBars" class="bars"></div>
-          </section>
           <section class="chart-panel split-panel">
             <div class="section-head">
               <h2>Internal vs External</h2>
             </div>
             <div class="split-chart">
-              <div id="splitDonut" class="donut" aria-hidden="true"></div>
+              <div id="splitDonut" class="donut">
+                <span>Split</span>
+                <strong id="splitCenterTotal">INR 0</strong>
+              </div>
               <div id="splitLegend" class="legend"></div>
             </div>
+            <div id="splitBreakdown" class="split-breakdown"></div>
           </section>
         </div>
       </section>
@@ -261,6 +259,7 @@
             </div>
             <button class="secondary-button" id="editAssumptions" type="button">Edit assumptions</button>
           </div>
+          <div id="componentBucketFilters" class="bucket-filter-row" aria-label="Prioritize components by bucket"></div>
           <div id="componentsBody" class="collapsible-body">
             <div class="table-wrap">
               <table>
@@ -393,6 +392,10 @@
               </label>
             </section>
             <section>
+              <h2>Scope Qualifiers</h2>
+              <div id="scopeQualifierRows" class="assumption-table"></div>
+            </section>
+            <section>
               <h2>Pass Through Cost</h2>
               <div id="passThroughRows" class="assumption-table"></div>
             </section>
@@ -502,6 +505,6 @@
       </section>
     </div>
 
-    <script src="app.js?v=20260421-23"></script>
+    <script src="app.js?v=20260421-26"></script>
   </body>
 </html>

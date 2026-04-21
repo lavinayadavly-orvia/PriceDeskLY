@@ -798,6 +798,9 @@
     "complexity": "Medium",
     "followUp": "Medium",
     "trainingRounds": 1,
+    "ecApprovalNeeded": true,
+    "publicationSupportNeeded": false,
+    "postStudyCompletionSupportNeeded": false,
     "useProjectTypeComponents": true
   },
   "assumptions": {
@@ -837,6 +840,20 @@
       "5": 1.5
     },
     "risk": 1.0,
+    "optionalScope": {
+      "ecApproval": {
+        "packageMultiplier": 1.0,
+        "feeMultiplier": 1.0
+      },
+      "publicationSupport": {
+        "additionalOutputs": 1,
+        "reviewMultiplier": 1.15
+      },
+      "postStudyCompletion": {
+        "additionalMonths": 1,
+        "closeoutMultiplier": 1.12
+      }
+    },
     "passThroughCost": {
       "markup": 0,
       "contingency": 0,
