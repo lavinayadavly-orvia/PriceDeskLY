@@ -66,6 +66,10 @@
       </div>
       <div class="header-actions">
         <span class="session-badge" id="sessionRoleBadge">Guest</span>
+        <button class="info-button" id="dashboardInfoButton" type="button" aria-haspopup="dialog" aria-controls="pricingInfoModal">
+          <span aria-hidden="true">i</span>
+          Info
+        </button>
         <button class="icon-button" id="resetModel" title="Reset model" aria-label="Reset model">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6v5h5M5.3 15a7 7 0 1 0 1.5-7.7L4 10" />
@@ -95,12 +99,6 @@
       </section>
 
       <section class="dashboard-panel" aria-label="Dashboard">
-        <div class="dashboard-help-row">
-          <button class="info-button" id="dashboardInfoButton" type="button" aria-haspopup="dialog" aria-controls="pricingInfoModal">
-            <span aria-hidden="true">i</span>
-            Info
-          </button>
-        </div>
         <div class="kpi-grid">
           <article class="kpi grand kpi-top kpi-total">
             <div class="kpi-title">

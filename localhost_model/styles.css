@@ -489,12 +489,6 @@ svg {
   scroll-margin-top: 96px;
 }
 
-.dashboard-help-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 8px;
-}
-
 .workspace-panel {
   grid-area: workspace;
   min-width: 0;
