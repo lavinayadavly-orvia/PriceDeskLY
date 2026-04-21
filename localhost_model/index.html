@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PriceDeskLY</title>
+    <link rel="stylesheet" href="styles.css?v=20260421-24" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen" aria-label="PriceDeskLY login">
+      <div class="login-visual">
+        <div class="login-brand">
+          <img class="brand-mark login-brand-mark" src="assets/pricedeskly-mark-transparent.png" alt="PriceDeskLY logo" />
+          <div class="brand-copy">
+            <p class="eyebrow">Costing model · Pharma evidence & strategy</p>
+            <h1>PriceDeskLY</h1>
+          </div>
+        </div>
+        <div class="login-hero-copy">
+          <h2>Welcome to your RWE pricing command center.</h2>
+          <p>Model project scope, editable rate cards, assumptions, and FTE workforce effort in one live commercial view.</p>
+        </div>
+        <div class="login-metrics">
+          <article>
+            <span>Model layers</span>
+            <strong>Setup · External · Conduct</strong>
+          </article>
+          <article>
+            <span>Rate engines</span>
+            <strong>Component + FTE</strong>
+          </article>
+          <article>
+            <span>Audience</span>
+            <strong>Internal pricing teams</strong>
+          </article>
+        </div>
+      </div>
+      <form class="login-card" id="loginForm">
+        <img class="brand-logo-image form-logo-image" src="assets/pricedeskly-wordmark-transparent.png" alt="PriceDeskLY" />
+        <div>
+          <p class="eyebrow">Welcome back</p>
+          <h2>Sign in to PriceDeskLY</h2>
+          <p class="login-note">Role-based workspace access is enabled for Admin and Member users.</p>
+        </div>
+        <label class="field">
+          <span>User ID</span>
+          <input id="loginUserId" type="text" placeholder="Enter your user ID" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+        </label>
+        <p class="login-error is-hidden" id="loginError">Invalid user ID or password.</p>
+        <button class="primary-button" type="submit">Enter workspace</button>
+      </form>
+    </section>
+
+    <div class="app-shell is-hidden" id="appShell">
+    <header class="app-header">
+      <div class="app-brand">
+        <img class="brand-mark header-brand-mark" src="assets/pricedeskly-mark-transparent.png" alt="PriceDeskLY logo" />
+        <div class="brand-copy">
+          <p class="eyebrow">Pricing Model for Pharma - Strategy &amp; Evidence</p>
+          <h1>PriceDeskLY</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="session-badge" id="sessionRoleBadge">Guest</span>
+        <button class="icon-button" id="resetModel" title="Reset model" aria-label="Reset model">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6v5h5M5.3 15a7 7 0 1 0 1.5-7.7L4 10" />
+          </svg>
+        </button>
+        <a class="download-link" href="../outputs/rwe_pricing_model/RWE_Commercial_Pricing_Model.xlsx" title="Open workbook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" />
+          </svg>
+          Workbook
+        </a>
+        <button class="icon-button" id="logoutButton" title="Sign out" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 6H6v12h4M14 8l4 4-4 4M18 12H9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="inputs-panel" aria-label="Inputs">
+        <div class="panel-title">
+          <h2>Inputs</h2>
+          <span id="scopeMode">Mapped scope</span>
+        </div>
+        <div id="inputGrid" class="input-grid"></div>
+      </section>
+
+      <section class="dashboard-panel" aria-label="Dashboard">
+        <div class="dashboard-help-row">
+          <button class="info-button" id="dashboardInfoButton" type="button" aria-haspopup="dialog" aria-controls="pricingInfoModal">
+            <span aria-hidden="true">i</span>
+            Info
+          </button>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi grand kpi-top kpi-total">
+            <div class="kpi-title">
+              <b class="kpi-code">Total</b>
+              <span>Grand Total</span>
+            </div>
+            <strong id="grandTotal">INR 0</strong>
+            <small class="kpi-logic">A + B + C + D</small>
+          </article>
+          <article class="kpi grand-alt kpi-top kpi-fixed">
+            <div class="kpi-title">
+              <b class="kpi-code">Fixed</b>
+              <span>Fixed Cost Total</span>
+            </div>
+            <strong id="fixedOnlyTotal">INR 0</strong>
+            <small class="kpi-logic">A + B + D</small>
+          </article>
+          <article class="kpi kpi-a">
+            <div class="kpi-title">
+              <b class="kpi-code">A</b>
+              <span>Setup</span>
+            </div>
+            <strong id="setupTotal">INR 0</strong>
+            <small class="kpi-logic">Fixed cost</small>
+          </article>
+          <article class="kpi kpi-b">
+            <div class="kpi-title">
+              <b class="kpi-code">B</b>
+              <span>Hard External</span>
+            </div>
+            <strong id="externalBucketTotal">INR 0</strong>
+            <small class="kpi-logic">Fixed cost</small>
+          </article>
+          <article class="kpi ptc-kpi kpi-c">
+            <div class="kpi-title">
+              <b class="kpi-code">C</b>
+              <span>PTC Component</span>
+            </div>
+            <strong id="ptcTotal">INR 0</strong>
+            <small class="kpi-logic">Pass-through cost</small>
+          </article>
+          <article class="kpi kpi-d">
+            <div class="kpi-title">
+              <b class="kpi-code">D</b>
+              <span>Conduct</span>
+            </div>
+            <strong id="conductTotal">INR 0</strong>
+            <small class="kpi-logic">Fixed cost</small>
+          </article>
+          <article class="kpi kpi-e">
+            <div class="kpi-title">
+              <b class="kpi-code">E</b>
+              <span>FTE Workforce</span>
+            </div>
+            <strong id="fteTopTotal">INR 0</strong>
+            <small class="kpi-logic">Subset of D</small>
+          </article>
+          <article class="kpi data-kpi kpi-f">
+            <div class="kpi-title">
+              <b class="kpi-code">F</b>
+              <span>Data Cost</span>
+            </div>
+            <strong id="dataCostTotal">INR 0</strong>
+            <small class="kpi-logic">Subset of C</small>
+          </article>
+          <article class="kpi kpi-g">
+            <div class="kpi-title">
+              <b class="kpi-code">G</b>
+              <span>Internal</span>
+            </div>
+            <strong id="internalTotal">INR 0</strong>
+            <small class="kpi-logic">Delivery split</small>
+          </article>
+          <article class="kpi kpi-h">
+            <div class="kpi-title">
+              <b class="kpi-code">H</b>
+              <span>External</span>
+            </div>
+            <strong id="externalNatureTotal">INR 0</strong>
+            <small class="kpi-logic">Cost split</small>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <section class="chart-panel">
+            <div class="section-head">
+              <h2>Cost by Bucket</h2>
+            </div>
+            <div id="bucketBars" class="bars"></div>
+          </section>
+          <section class="chart-panel split-panel">
+            <div class="section-head">
+              <h2>Internal vs External</h2>
+            </div>
+            <div class="split-chart">
+              <div id="splitDonut" class="donut" aria-hidden="true"></div>
+              <div id="splitLegend" class="legend"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="workspace-panel">
+        <nav class="tabs" aria-label="Model sections">
+          <button class="tab active" data-tab="home">Home</button>
+          <button class="tab" data-tab="components">Components</button>
+          <button class="tab" data-tab="rates">Rate Card</button>
+          <button class="tab" data-tab="fte">FTE Costing</button>
+          <button class="tab" data-tab="assumptions">Assumptions</button>
+          <button class="tab" data-tab="masters">Masters</button>
+        </nav>
+
+        <section id="tab-home" class="tab-panel active">
+          <div class="home-hero">
+            <div>
+              <p class="eyebrow">PriceDeskLY workspace</p>
+              <h2>Build defensible RWE project pricing from editable scope, rates, assumptions, and workforce effort.</h2>
+            </div>
+            <div class="home-actions">
+              <button class="primary-button compact" type="button" data-go-tab="components">Open model</button>
+              <button class="secondary-button" type="button" data-go-tab="fte">FTE costing</button>
+            </div>
+          </div>
+          <div class="home-grid">
+            <article>
+              <span>Scope logic</span>
+              <strong>Dropdown-driven components</strong>
+              <p>Project type mapping selects the right component set without hardcoded project totals.</p>
+            </article>
+            <article>
+              <span>Pricing engine</span>
+              <strong>Editable assumptions</strong>
+              <p>Complexity, follow-up, training, review, and risk multipliers flow into live totals.</p>
+            </article>
+            <article>
+              <span>Workforce costing</span>
+              <strong>Role × hourly rate × hours</strong>
+              <p>FTE effort can be included in the internal conduct cost and dashboard totals.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tab-components" class="tab-panel">
+          <div class="section-head component-toolbar">
+            <div class="title-action">
+              <button
+                class="collapse-button"
+                id="toggleComponents"
+                type="button"
+                aria-expanded="true"
+                aria-controls="componentsBody"
+                title="Collapse component table"
+              >
+                −
+              </button>
+              <div>
+                <h2>Selected Components</h2>
+                <span id="selectedCount">0 components</span>
+              </div>
+            </div>
+            <button class="secondary-button" id="editAssumptions" type="button">Edit assumptions</button>
+          </div>
+          <div id="componentsBody" class="collapsible-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Include</th>
+                    <th>Bucket</th>
+                    <th>Component</th>
+                    <th>Basis</th>
+                    <th>Quantity</th>
+                    <th>Unit Rate</th>
+                    <th>Multiplier</th>
+                    <th>Total</th>
+                    <th>Nature</th>
+                  </tr>
+                </thead>
+                <tbody id="componentRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="section-head component-chart-title">
+            <h2>Component Cost Ranking</h2>
+          </div>
+          <div id="componentBars" class="component-bars"></div>
+        </section>
+
+        <section id="tab-rates" class="tab-panel">
+          <div class="section-head">
+            <h2>Editable Rate Card</h2>
+            <span id="rateCount">0 rates</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Bucket</th>
+                  <th>Basis</th>
+                  <th>Unit Rate</th>
+                  <th>Nature</th>
+                </tr>
+              </thead>
+              <tbody id="rateRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-fte" class="tab-panel">
+          <div class="section-head">
+            <h2>FTE Style Rate Card</h2>
+            <div class="toolbar-actions">
+              <div class="inline-toggle">
+                <span>Include in project total</span>
+                <label class="switch" title="Include FTE workforce cost in project totals">
+                  <input id="includeFteInTotal" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <button class="secondary-button" id="addFteRole" type="button">+ Role</button>
+            </div>
+          </div>
+          <div class="fte-kpi-grid">
+            <article class="kpi grand">
+              <span>Total FTE Cost</span>
+              <strong id="fteTotalCost">INR 0</strong>
+            </article>
+            <article class="kpi">
+              <span>Total Hours</span>
+              <strong id="fteTotalHours">0</strong>
+            </article>
+            <article class="kpi">
+              <span>Blended Hourly Rate</span>
+              <strong id="fteBlendedRate">INR 0</strong>
+            </article>
+            <article class="kpi">
+              <span>Highest Cost Role</span>
+              <strong id="fteTopRole">-</strong>
+            </article>
+          </div>
+          <div class="fte-workspace">
+            <div class="table-wrap fte-table-wrap">
+              <table class="fte-table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Hourly Rate</th>
+                    <th>Hours Needed</th>
+                    <th>FTE Cost</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="fteRows"></tbody>
+              </table>
+            </div>
+            <section class="chart-panel">
+              <div class="section-head">
+                <h2>FTE Cost by Role</h2>
+              </div>
+              <div id="fteBars" class="component-bars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tab-assumptions" class="tab-panel">
+          <div class="section-head">
+            <h2>Editable Assumptions</h2>
+          </div>
+          <div class="assumption-grid">
+            <section>
+              <h2>Complexity</h2>
+              <div id="complexityRows" class="assumption-table"></div>
+            </section>
+            <section>
+              <h2>Follow-up</h2>
+              <div id="followRows" class="assumption-table"></div>
+            </section>
+            <section>
+              <h2>Training Rounds</h2>
+              <div id="trainingRows" class="assumption-table"></div>
+            </section>
+            <section>
+              <h2>Review Rounds</h2>
+              <div id="reviewRows" class="assumption-table"></div>
+            </section>
+            <section>
+              <h2>Risk</h2>
+              <label class="field">
+                <span>Risk Multiplier</span>
+                <input id="riskMultiplier" type="number" min="0" step="0.05" />
+              </label>
+            </section>
+            <section>
+              <h2>Pass Through Cost</h2>
+              <div id="passThroughRows" class="assumption-table"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tab-masters" class="tab-panel">
+          <div class="masters-grid">
+            <section>
+              <div class="section-head">
+                <h2>Project Type Master</h2>
+              </div>
+              <div id="mappingList" class="mapping-list"></div>
+            </section>
+            <section>
+              <div class="section-head">
+                <h2>Component Master</h2>
+              </div>
+              <div class="table-wrap compact">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Bucket</th>
+                      <th>Basis</th>
+                      <th>Unit</th>
+                      <th>Nature</th>
+                    </tr>
+                  </thead>
+                  <tbody id="masterRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+    </div>
+
+    <div class="modal-backdrop is-hidden" id="pricingInfoModal" role="dialog" aria-modal="true" aria-labelledby="pricingInfoTitle">
+      <section class="info-modal">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Dashboard guide</p>
+            <h2 id="pricingInfoTitle">Pricing Section Definitions</h2>
+          </div>
+          <button class="icon-button modal-close" id="pricingInfoClose" type="button" aria-label="Close pricing definitions">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="definition-grid">
+          <article>
+            <h3>Grand Total</h3>
+            <p>Total formula-driven commercial value from setup, hard external costs, conduct, pass-through costs, and included FTE workforce cost.</p>
+          </article>
+          <article>
+            <h3>Fixed Cost Total</h3>
+            <p>Total commercial value excluding pass-through cost components, while retaining setup, hard external, conduct, and included FTE workforce cost.</p>
+          </article>
+          <article>
+            <h3>Setup</h3>
+            <p>One-time design, planning, configuration, framework, material, and activation effort before full project execution.</p>
+          </article>
+          <article>
+            <h3>Hard External</h3>
+            <p>External project costs such as site, ethics, data access, platform, or third-party charges that are not internal delivery effort.</p>
+          </article>
+          <article>
+            <h3>Conduct</h3>
+            <p>Execution and delivery effort including project management, data management, oversight, analysis, reporting, and selected FTE effort.</p>
+          </article>
+          <article>
+            <h3>FTE Workforce</h3>
+            <p>Role-based effort calculated as hourly rate multiplied by hours needed, with an option to include it in dashboard totals.</p>
+          </article>
+          <article>
+            <h3>PTC Component</h3>
+            <p>Pass Through Cost items billed separately or transparently, driven by editable PTC rates, quantity drivers, markup, and contingency.</p>
+          </article>
+          <article>
+            <h3>Data Cost</h3>
+            <p>Subset of Pass Through Cost for data cost assumptions, typically calculated from records or patients multiplied by the data unit rate.</p>
+          </article>
+          <article>
+            <h3>Internal</h3>
+            <p>Costs tagged as internal delivery effort, including included FTE workforce cost when the FTE toggle is enabled.</p>
+          </article>
+          <article>
+            <h3>External</h3>
+            <p>Costs tagged as external, including hard external charges and pass-through cost components.</p>
+          </article>
+          <article>
+            <h3>Cost by Bucket</h3>
+            <p>Bar view comparing setup, hard external costs, conduct, and pass-through costs for the selected project type and assumptions.</p>
+          </article>
+          <article>
+            <h3>Internal vs External</h3>
+            <p>Split view showing how the commercial total is distributed across internal delivery effort and external cost items.</p>
+          </article>
+          <article>
+            <h3>Risk Multiplier</h3>
+            <p>Editable commercial adjustment applied to eligible internal service components to reflect delivery risk, uncertainty, or scope sensitivity.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js?v=20260421-23"></script>
+  </body>
+</html>

@@ -1,0 +1,846 @@
+{
+  "projectTypes": [
+    "Retrospective RWE",
+    "Prospective RWE",
+    "Registry RWE - India Lean Workforce",
+    "Cross-Sectional RWE",
+    "Scientific Seminar",
+    "Hospital Program"
+  ],
+  "projectComponents": {
+    "Retrospective RWE": [
+      "Protocol / Synopsis Development",
+      "Variable Mapping / Data Abstraction Framework",
+      "CRF / DCF Blueprint or Abstraction Tool Design",
+      "Analysis Framework and Output Planning",
+      "Ethics Submission Package Preparation",
+      "Data Access and Usage Fee",
+      "Ethics Committee Fees",
+      "Site / MRD / Hospital Staff Support for Record Retrieval",
+      "Project Management and Governance",
+      "Data Management and Quality Review",
+      "Medical / Scientific Review",
+      "Biostatistics, Analysis and Findings",
+      "Final Report / Study Summary for Sponsor"
+    ],
+    "Prospective RWE": [
+      "Protocol / Synopsis Development",
+      "Data Collection Form / eCRF Design and Build",
+      "Analysis Framework and Output Planning",
+      "Site Onboarding, Training and Study Materials",
+      "Ethics Submission Package Preparation",
+      "Site Start-up and Administrative Fees",
+      "Ethics Committee Fees",
+      "Site Staff Support for Prospective Data Capture",
+      "Project Management and Governance",
+      "Prospective Data Management",
+      "Medical / Scientific Oversight",
+      "Biostatistics, Analysis and Final Findings",
+      "Final Report / Study Summary for Sponsor"
+    ],
+    "Registry RWE - India Lean Workforce": [
+      "Registry Design and Core Protocol Framework",
+      "Lean eCRF / Data Collection Tool Design",
+      "Analysis Framework and Periodic Output Planning",
+      "Site Materials, SOPs and Training Toolkit",
+      "Ethics Submission Package Preparation",
+      "Site Start-up and Administrative Fees",
+      "Ethics Committee Fees",
+      "Site Staff Support for Registry Data Entry and Follow-up",
+      "Central Project Management and Site Coordination",
+      "Refresher Training and Site Engagement Support",
+      "Registry Data Management and Quality Review",
+      "Scientific Oversight and Medical Review",
+      "Periodic Analysis and Insight Generation",
+      "Final Registry Report / Annual Summary for Sponsor"
+    ],
+    "Cross-Sectional RWE": [
+      "Study Design and Questionnaire / CRF Framework",
+      "Questionnaire / eCRF Design and Build",
+      "Analysis Framework and Output Planning",
+      "Site Materials and Training Toolkit",
+      "Ethics Submission Package Preparation",
+      "Site Start-up and Administrative Fees",
+      "Ethics Committee Fees",
+      "Site Staff Support for One-Time Data Capture",
+      "Project Management and Site Coordination",
+      "Data Management and Quality Review",
+      "Biostatistics, Analysis and Insight Generation",
+      "Final Report / Study Summary for Sponsor"
+    ],
+    "Scientific Seminar": [
+      "Program Design Materials for Centres",
+      "Data Collection Form Design - Blueprint",
+      "Discussions and Meetings with Centres",
+      "Data Collection - eCRF",
+      "Resources and Tech Fees",
+      "Data Access and Usage for Analysis Fee",
+      "Data Collection, Analysis and Findings",
+      "CME Conduct",
+      "CME Summary / Meeting Report for Sponsor",
+      "Project Management"
+    ],
+    "Hospital Program": [
+      "Hospital Program - eCRF Template Designing",
+      "Hospital Program - Platform and eCRF Development",
+      "Hospital Program - Dashboard Blueprint",
+      "Hospital Program - Dashboard Design and Development",
+      "Hospital Program - Data Processing and Intelligence Engine Platform",
+      "Hospital Program - Hospital Onboarding and Centre Management",
+      "Hospital Program - Pre-Onboarding CRF Development",
+      "Hospital Program - Monthly Doctor Connects",
+      "Hospital Program - Software Licensing and Maintenance",
+      "Hospital Program - Cloud and Storage Fee",
+      "Hospital Program - Annual Analysis Report for Sponsor",
+      "Hospital Program - HCP Level Reports",
+      "Pass Through Cost - Data Cost",
+      "Pass Through Cost - Site Overheads",
+      "Pass Through Cost - Doc Hon",
+      "Pass Through Cost - Site Support",
+      "Pass Through Cost - Printing & Stationary",
+      "Pass Through Cost - Travel and Logistics",
+      "Pass Through Cost - EC Fee"
+    ]
+  },
+  "components": {
+    "Protocol / Synopsis Development": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Initial RWE protocol or synopsis design aligned to observational objectives.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 250000
+    },
+    "Variable Mapping / Data Abstraction Framework": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Variable map, abstraction framework, and source-to-output logic.",
+      "notes": "Driven by number of forms.",
+      "rate": 45000
+    },
+    "CRF / DCF Blueprint or Abstraction Tool Design": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Blueprint for case report, data capture, or abstraction tools.",
+      "notes": "No final cost is stored in the master.",
+      "rate": 35000
+    },
+    "Analysis Framework and Output Planning": {
+      "bucket": "Setup",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Analysis plan structure, shell outputs, and findings framework.",
+      "notes": "Driven by planned outputs.",
+      "rate": 75000
+    },
+    "Ethics Submission Package Preparation": {
+      "bucket": "Setup",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Preparation of ethics submission pack and site-ready documentation.",
+      "notes": "Preparation effort scales with sites.",
+      "rate": 15000
+    },
+    "Data Access and Usage Fee": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient",
+      "unit": "Patient",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through data access and usage fee for available records.",
+      "notes": "Editable hard external rate.",
+      "rate": 1200
+    },
+    "Ethics Committee Fees": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "External",
+      "discount": "No",
+      "description": "External ethics committee charges by participating site.",
+      "notes": "Pass-through estimate.",
+      "rate": 65000
+    },
+    "Site / MRD / Hospital Staff Support for Record Retrieval": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient",
+      "unit": "Patient",
+      "nature": "External",
+      "discount": "No",
+      "description": "Site, MRD, or hospital staff support for record retrieval.",
+      "notes": "Retrospective record support cost.",
+      "rate": 900
+    },
+    "Project Management and Governance": {
+      "bucket": "Conduct",
+      "basis": "Per Month",
+      "unit": "Month",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Internal project governance, cadence, and Sponsor coordination.",
+      "notes": "Driven by study duration.",
+      "rate": 90000
+    },
+    "Data Management and Quality Review": {
+      "bucket": "Conduct",
+      "basis": "Per Patient",
+      "unit": "Patient",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Data review, query logic, and quality checks for observational data.",
+      "notes": "Driven by patient count.",
+      "rate": 450
+    },
+    "Medical / Scientific Review": {
+      "bucket": "Conduct",
+      "basis": "Per Review Round",
+      "unit": "Review Round",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Medical and scientific review of study materials and findings.",
+      "notes": "Review-round multiplier applies.",
+      "rate": 60000
+    },
+    "Biostatistics, Analysis and Findings": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Statistical analysis and findings interpretation.",
+      "notes": "Driven by output count.",
+      "rate": 120000
+    },
+    "Final Report / Study Summary for Sponsor": {
+      "bucket": "Conduct",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Final report or study summary prepared for Sponsor use.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 180000
+    },
+    "Data Collection Form / eCRF Design and Build": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Design and build of data collection form or eCRF.",
+      "notes": "Driven by number of forms.",
+      "rate": 45000
+    },
+    "Site Onboarding, Training and Study Materials": {
+      "bucket": "Setup",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Onboarding, training assets, and site study materials.",
+      "notes": "Training-round multiplier applies.",
+      "rate": 30000
+    },
+    "Site Start-up and Administrative Fees": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "External",
+      "discount": "No",
+      "description": "External site start-up and administrative fees.",
+      "notes": "Pass-through estimate by site.",
+      "rate": 75000
+    },
+    "Site Staff Support for Prospective Data Capture": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient Per Visit",
+      "unit": "Patient Visit",
+      "nature": "External",
+      "discount": "No",
+      "description": "Site staff support for prospective observational data capture.",
+      "notes": "Uses follow-up intensity as visit proxy.",
+      "rate": 600
+    },
+    "Prospective Data Management": {
+      "bucket": "Conduct",
+      "basis": "Per Patient Per Visit",
+      "unit": "Patient Visit",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Ongoing prospective data management and quality review.",
+      "notes": "Uses follow-up intensity as visit proxy.",
+      "rate": 350
+    },
+    "Medical / Scientific Oversight": {
+      "bucket": "Conduct",
+      "basis": "Per Month",
+      "unit": "Month",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Scientific oversight during prospective RWE conduct.",
+      "notes": "Review and oversight multipliers apply.",
+      "rate": 70000
+    },
+    "Biostatistics, Analysis and Final Findings": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Biostatistics, analysis execution, and final findings.",
+      "notes": "Driven by planned outputs.",
+      "rate": 140000
+    },
+    "Registry Design and Core Protocol Framework": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Registry design, operating model, and core protocol framework.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 300000
+    },
+    "Lean eCRF / Data Collection Tool Design": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Lean eCRF or data collection tool design for registry use.",
+      "notes": "Driven by number of forms.",
+      "rate": 30000
+    },
+    "Analysis Framework and Periodic Output Planning": {
+      "bucket": "Setup",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Periodic analysis framework and planned output design.",
+      "notes": "Driven by planned outputs.",
+      "rate": 65000
+    },
+    "Site Materials, SOPs and Training Toolkit": {
+      "bucket": "Setup",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Site materials, SOPs, and training toolkit for lean registry delivery.",
+      "notes": "Training-round multiplier applies.",
+      "rate": 25000
+    },
+    "Site Staff Support for Registry Data Entry and Follow-up": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient Per Visit",
+      "unit": "Patient Visit",
+      "nature": "External",
+      "discount": "No",
+      "description": "Site staff support for registry data entry and follow-up contacts.",
+      "notes": "Uses follow-up intensity as visit proxy.",
+      "rate": 450
+    },
+    "Central Project Management and Site Coordination": {
+      "bucket": "Conduct",
+      "basis": "Per Site Per Month",
+      "unit": "Site-Month",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Central project management and site coordination.",
+      "notes": "Driven by sites and duration.",
+      "rate": 15000
+    },
+    "Refresher Training and Site Engagement Support": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Refresher training and site engagement support.",
+      "notes": "Training-round multiplier applies.",
+      "rate": 20000
+    },
+    "Registry Data Management and Quality Review": {
+      "bucket": "Conduct",
+      "basis": "Per Patient Per Visit",
+      "unit": "Patient Visit",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Registry data management and ongoing quality review.",
+      "notes": "Uses follow-up intensity as visit proxy.",
+      "rate": 275
+    },
+    "Scientific Oversight and Medical Review": {
+      "bucket": "Conduct",
+      "basis": "Per Review Round",
+      "unit": "Review Round",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Scientific oversight and medical review of registry outputs.",
+      "notes": "Review-round multiplier applies.",
+      "rate": 70000
+    },
+    "Periodic Analysis and Insight Generation": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Periodic analysis and insight generation for registry reporting.",
+      "notes": "Driven by planned outputs.",
+      "rate": 90000
+    },
+    "Final Registry Report / Annual Summary for Sponsor": {
+      "bucket": "Conduct",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Final registry report or annual Sponsor summary.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 200000
+    },
+    "Study Design and Questionnaire / CRF Framework": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Cross-sectional study design and questionnaire or CRF framework.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 180000
+    },
+    "Questionnaire / eCRF Design and Build": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Questionnaire or eCRF design and build.",
+      "notes": "Driven by number of forms.",
+      "rate": 30000
+    },
+    "Site Materials and Training Toolkit": {
+      "bucket": "Setup",
+      "basis": "Per Site",
+      "unit": "Site",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Site materials and training toolkit for one-time data capture.",
+      "notes": "Training-round multiplier applies.",
+      "rate": 20000
+    },
+    "Site Staff Support for One-Time Data Capture": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient",
+      "unit": "Patient",
+      "nature": "External",
+      "discount": "No",
+      "description": "Site staff support for one-time cross-sectional data capture.",
+      "notes": "Driven by patient count.",
+      "rate": 550
+    },
+    "Project Management and Site Coordination": {
+      "bucket": "Conduct",
+      "basis": "Per Site Per Month",
+      "unit": "Site-Month",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Project management and site coordination.",
+      "notes": "Driven by sites and duration.",
+      "rate": 12000
+    },
+    "Biostatistics, Analysis and Insight Generation": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Biostatistics, analysis, and insight generation.",
+      "notes": "Driven by planned outputs.",
+      "rate": 100000
+    },
+    "Program Design Materials for Centres": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Program",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Program design materials for participating centres.",
+      "notes": "Seminar program setup.",
+      "rate": 150000
+    },
+    "Data Collection Form Design - Blueprint": {
+      "bucket": "Setup",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Data collection form design blueprint.",
+      "notes": "Driven by number of forms.",
+      "rate": 30000
+    },
+    "Discussions and Meetings with Centres": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Centre",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Discussions and meetings with centres.",
+      "notes": "Uses number of sites as centre proxy.",
+      "rate": 25000
+    },
+    "Data Collection - eCRF": {
+      "bucket": "Conduct",
+      "basis": "Per Form",
+      "unit": "Form",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Data collection eCRF execution support.",
+      "notes": "Driven by number of forms.",
+      "rate": 40000
+    },
+    "Resources and Tech Fees": {
+      "bucket": "Hard External Costs",
+      "basis": "Fixed",
+      "unit": "Program",
+      "nature": "External",
+      "discount": "No",
+      "description": "Technology and resource fees for seminar support.",
+      "notes": "Editable hard external cost.",
+      "rate": 125000
+    },
+    "Data Access and Usage for Analysis Fee": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Patient",
+      "unit": "Patient",
+      "nature": "External",
+      "discount": "No",
+      "description": "Data access and usage fee for analysis.",
+      "notes": "Driven by patient count.",
+      "rate": 900
+    },
+    "Data Collection, Analysis and Findings": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "Output",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Data collection support, analysis, and findings.",
+      "notes": "Driven by number of outputs.",
+      "rate": 45000
+    },
+    "CME Conduct": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Centre",
+      "nature": "External",
+      "discount": "No",
+      "description": "CME conduct costs by centre.",
+      "notes": "Uses number of sites as centre proxy.",
+      "rate": 90000
+    },
+    "CME Summary / Meeting Report for Sponsor": {
+      "bucket": "Conduct",
+      "basis": "Fixed",
+      "unit": "Program",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "CME summary or meeting report for Sponsor.",
+      "notes": "Complexity multiplier applies.",
+      "rate": 120000
+    },
+    "Project Management": {
+      "bucket": "Conduct",
+      "basis": "Per Month",
+      "unit": "Month",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Program project management and Sponsor coordination.",
+      "notes": "Driven by duration.",
+      "rate": 80000
+    },
+    "Hospital Program - eCRF Template Designing": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Paper-format eCRF template design for the hospital program, up to 15 pages.",
+      "notes": "One-time Year 1 setup activity; editable unit rate.",
+      "rate": 165000
+    },
+    "Hospital Program - Platform and eCRF Development": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Platform and eCRF technical development for the hospital program.",
+      "notes": "One-time Year 1 setup activity; editable unit rate.",
+      "rate": 285000
+    },
+    "Hospital Program - Dashboard Blueprint": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Excel blueprint and metric design for the Sponsor-facing dashboard.",
+      "notes": "One-time Year 1 setup activity; editable unit rate.",
+      "rate": 125000
+    },
+    "Hospital Program - Dashboard Design and Development": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Dashboard design, development, validation, and launch support.",
+      "notes": "One-time Year 1 setup activity; editable unit rate.",
+      "rate": 255000
+    },
+    "Hospital Program - Data Processing and Intelligence Engine Platform": {
+      "bucket": "Setup",
+      "basis": "Fixed",
+      "unit": "Project",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Data processing, intelligence engine, analytics logic, and dashboard platform setup.",
+      "notes": "One-time Year 1 setup activity; editable unit rate.",
+      "rate": 420000
+    },
+    "Hospital Program - Hospital Onboarding and Centre Management": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Hospital onboarding, centre management, engagement, operations, legal, finance, and governance support.",
+      "notes": "Uses Number of Sites as hospital count.",
+      "rate": 95000
+    },
+    "Hospital Program - Pre-Onboarding CRF Development": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Pre-onboarding CRF development touchpoints and coordination per hospital.",
+      "notes": "Uses Number of Sites as hospital count; default assumes two touchpoints of two hours each.",
+      "rate": 35000
+    },
+    "Hospital Program - Monthly Doctor Connects": {
+      "bucket": "Conduct",
+      "basis": "Per Site",
+      "unit": "Hospital-Year",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Doctor connects for tool walkthrough, query resolution, and data extraction support.",
+      "notes": "Uses Number of Sites as hospital count; rate represents annual connect effort per hospital.",
+      "rate": 75000
+    },
+    "Hospital Program - Software Licensing and Maintenance": {
+      "bucket": "Hard External Costs",
+      "basis": "Fixed",
+      "unit": "Annual Platform Fee",
+      "nature": "External",
+      "discount": "No",
+      "description": "Annual software licensing and maintenance for the Sponsor-facing platform.",
+      "notes": "Editable fixed annual platform fee.",
+      "rate": 600000
+    },
+    "Hospital Program - Cloud and Storage Fee": {
+      "bucket": "Hard External Costs",
+      "basis": "Per Site",
+      "unit": "Hospital-Year",
+      "nature": "External",
+      "discount": "No",
+      "description": "Cloud and storage unit-based pricing that scales with hospital count.",
+      "notes": "Uses Number of Sites as hospital count.",
+      "rate": 15000
+    },
+    "Hospital Program - Annual Analysis Report for Sponsor": {
+      "bucket": "Conduct",
+      "basis": "Fixed",
+      "unit": "Annual Report",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "Comprehensive annual report for the Sponsor team covering all hospitals in a predefined format.",
+      "notes": "Includes insight generation, contextual analysis, program assessment, and senior review.",
+      "rate": 360000
+    },
+    "Hospital Program - HCP Level Reports": {
+      "bucket": "Conduct",
+      "basis": "Per Output",
+      "unit": "HCP Report",
+      "nature": "Internal",
+      "discount": "Yes",
+      "description": "HCP level reporting shared every six months as configured by report count.",
+      "notes": "Uses Number of Outputs as HCP reports per year; default hospital program value is 20.",
+      "rate": 28000
+    },
+    "Pass Through Cost - Data Cost": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Patient",
+      "unit": "Record / Patient",
+      "nature": "External",
+      "discount": "No",
+      "costCategory": "Data Cost",
+      "description": "Pass-through data cost per record or patient.",
+      "notes": "Data Cost field on dashboard; editable rate and record count.",
+      "rate": 3000
+    },
+    "Pass Through Cost - Site Overheads": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through site overheads per hospital.",
+      "notes": "Reimbursable at actuals or as agreed commercial assumptions.",
+      "rate": 25000
+    },
+    "Pass Through Cost - Doc Hon": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through doctor honorarium assumption.",
+      "notes": "Editable commercial assumption; separated from professional service fees.",
+      "rate": 30000
+    },
+    "Pass Through Cost - Site Support": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through site support cost per hospital.",
+      "notes": "Values are indicative and configurable.",
+      "rate": 20000
+    },
+    "Pass Through Cost - Printing & Stationary": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through printing and stationary cost per hospital.",
+      "notes": "Values are indicative and configurable.",
+      "rate": 5000
+    },
+    "Pass Through Cost - Travel and Logistics": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site Per Onsite Visit",
+      "unit": "Hospital Visit",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through travel and logistics cost.",
+      "notes": "Units use hospital count multiplied by onsite visits per hospital from Pass Through Cost assumptions.",
+      "rate": 18000
+    },
+    "Pass Through Cost - EC Fee": {
+      "bucket": "Pass Through Cost",
+      "basis": "Per Site",
+      "unit": "Hospital",
+      "nature": "External",
+      "discount": "No",
+      "description": "Pass-through EC fee per hospital.",
+      "notes": "Reimbursable at actuals or as agreed commercial assumptions.",
+      "rate": 35000
+    }
+  },
+  "pricingBases": [
+    "Fixed",
+    "Per Site",
+    "Per Patient",
+    "Per Month",
+    "Per Form",
+    "Per Output",
+    "Per Review Round",
+    "Per Site Per Month",
+    "Per Patient Per Visit",
+    "Per Site Per Onsite Visit"
+  ],
+  "buckets": [
+    "Setup",
+    "Hard External Costs",
+    "Conduct",
+    "Pass Through Cost"
+  ],
+  "costNatures": [
+    "Internal",
+    "External"
+  ],
+  "defaults": {
+    "projectType": "Retrospective RWE",
+    "sites": 8,
+    "patients": 500,
+    "months": 6,
+    "forms": 4,
+    "outputs": 3,
+    "reviewRounds": 2,
+    "complexity": "Medium",
+    "followUp": "Medium",
+    "trainingRounds": 1,
+    "useProjectTypeComponents": true
+  },
+  "assumptions": {
+    "complexity": {
+      "Low": 0.85,
+      "Medium": 1.0,
+      "High": 1.25
+    },
+    "followUp": {
+      "Low": {
+        "multiplier": 0.75,
+        "visitProxy": 1
+      },
+      "Medium": {
+        "multiplier": 1.0,
+        "visitProxy": 2
+      },
+      "High": {
+        "multiplier": 1.35,
+        "visitProxy": 4
+      }
+    },
+    "training": {
+      "0": 0.8,
+      "1": 1.0,
+      "2": 1.15,
+      "3": 1.3,
+      "4": 1.45,
+      "5": 1.6
+    },
+    "review": {
+      "0": 0.85,
+      "1": 1.0,
+      "2": 1.1,
+      "3": 1.2,
+      "4": 1.35,
+      "5": 1.5
+    },
+    "risk": 1.0,
+    "passThroughCost": {
+      "markup": 0,
+      "contingency": 0,
+      "onsiteVisitsPerHospitalYear1": 2
+    }
+  }
+}
