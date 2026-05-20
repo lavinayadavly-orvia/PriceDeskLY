@@ -93,7 +93,7 @@
       "Hospital Program - Cloud and Storage Fee",
       "Hospital Program - Annual Analysis Report for Sponsor",
       "Hospital Program - HCP Level Reports",
-      "Pass Through Cost - Data Cost",
+      "Data Cost",
       "Pass Through Cost - Site Overheads",
       "Pass Through Cost - Doc Hon",
       "Pass Through Cost - Site Support",
@@ -693,15 +693,15 @@
       "notes": "Uses Number of Outputs as HCP reports per year; default hospital program value is 20.",
       "rate": 28000
     },
-    "Pass Through Cost - Data Cost": {
-      "bucket": "Pass Through Cost",
+    "Data Cost": {
+      "bucket": "Data Cost",
       "basis": "Per Patient",
       "unit": "Record / Patient",
       "nature": "External",
       "discount": "No",
       "costCategory": "Data Cost",
-      "description": "Pass-through data cost per record or patient.",
-      "notes": "Data Cost field on dashboard; editable rate and record count.",
+      "description": "Standalone external data cost per record or patient.",
+      "notes": "Standalone external data cost on dashboard; editable rate and patient/record count.",
       "rate": 3000
     },
     "Pass Through Cost - Site Overheads": {
@@ -801,7 +801,10 @@
     "ecApprovalNeeded": true,
     "publicationSupportNeeded": false,
     "postStudyCompletionSupportNeeded": false,
-    "useProjectTypeComponents": true
+    "useProjectTypeComponents": true,
+    "pagesPerForm": 5,
+    "fieldsPerPage": 10,
+    "dataCostBasis": "Per Patient"
   },
   "assumptions": {
     "complexity": {
@@ -839,7 +842,17 @@
       "4": 1.35,
       "5": 1.5
     },
+    "formSizing": {
+      "baselinePagesPerForm": 5,
+      "upliftPerAdditionalPage": 8,
+      "baselineFieldsPerPage": 10,
+      "upliftPerAdditional10Fields": 5
+    },
     "risk": 1.0,
+    "commercialMargin": {
+      "fixed": 0.5,
+      "variable": 0.5
+    },
     "optionalScope": {
       "ecApproval": {
         "packageMultiplier": 1.0,

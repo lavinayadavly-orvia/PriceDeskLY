@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PriceDeskLY</title>
-    <link rel="stylesheet" href="styles.css?v=20260421-27" />
+    <link rel="stylesheet" href="styles.css?v=20260520-10" />
   </head>
   <body>
     <section class="login-screen" id="loginScreen" aria-label="PriceDeskLY login">
@@ -23,7 +23,7 @@
         <div class="login-metrics">
           <article>
             <span>Model layers</span>
-            <strong>Setup · External · Conduct</strong>
+            <strong>Setup · Fixed · Conduct</strong>
           </article>
           <article>
             <span>Rate engines</span>
@@ -89,157 +89,91 @@
       </div>
     </header>
 
-    <main class="layout">
-      <section class="inputs-panel" aria-label="Inputs">
-        <div class="panel-title">
-          <h2>Inputs</h2>
-          <span id="scopeMode">Mapped scope</span>
-        </div>
-        <div id="inputGrid" class="input-grid"></div>
-      </section>
+    <main class="app-main">
+      <nav class="page-switcher" aria-label="Workspace views">
+        <button class="page-tab active" data-page="home">Home</button>
+        <button class="page-tab" data-page="calculation">Calculation</button>
+      </nav>
 
-      <section class="dashboard-panel" aria-label="Dashboard">
-        <div class="kpi-grid">
-          <article class="kpi grand kpi-top kpi-total">
+      <section class="summary-strip" aria-label="Commercial summary">
+        <div class="summary-grid">
+          <article class="kpi grand summary-card">
             <div class="kpi-title">
               <b class="kpi-code">Total</b>
-              <span>Grand Total</span>
+              <span>Total</span>
             </div>
             <strong id="grandTotal">INR 0</strong>
-            <small class="kpi-logic">A + B + C + D</small>
+            <small class="kpi-logic">Fixed + Variable + PTC</small>
           </article>
-          <article class="kpi grand-alt kpi-top kpi-fixed">
+          <article class="kpi grand-alt summary-card">
             <div class="kpi-title">
               <b class="kpi-code">Fixed</b>
-              <span>Fixed Cost Total</span>
+              <span>Fixed</span>
             </div>
             <strong id="fixedOnlyTotal">INR 0</strong>
-            <small class="kpi-logic">A + B + D</small>
+            <small class="kpi-logic">Setup + Fixed External + Conduct</small>
           </article>
-          <article class="kpi kpi-a">
+          <article class="kpi data-kpi summary-card">
             <div class="kpi-title">
-              <b class="kpi-code">A</b>
-              <span>Setup</span>
-            </div>
-            <strong id="setupTotal">INR 0</strong>
-            <small class="kpi-logic">Fixed cost</small>
-          </article>
-          <article class="kpi kpi-b">
-            <div class="kpi-title">
-              <b class="kpi-code">B</b>
-              <span>Hard External</span>
-            </div>
-            <strong id="externalBucketTotal">INR 0</strong>
-            <small class="kpi-logic">Fixed cost</small>
-          </article>
-          <article class="kpi ptc-kpi kpi-c">
-            <div class="kpi-title">
-              <b class="kpi-code">C</b>
-              <span>PTC Component</span>
-            </div>
-            <strong id="ptcTotal">INR 0</strong>
-            <small class="kpi-logic">Pass-through cost</small>
-          </article>
-          <article class="kpi kpi-d">
-            <div class="kpi-title">
-              <b class="kpi-code">D</b>
-              <span>Conduct</span>
-            </div>
-            <strong id="conductTotal">INR 0</strong>
-            <small class="kpi-logic">Fixed cost</small>
-          </article>
-          <article class="kpi kpi-e">
-            <div class="kpi-title">
-              <b class="kpi-code">E</b>
-              <span>FTE Workforce</span>
-            </div>
-            <strong id="fteTopTotal">INR 0</strong>
-            <small class="kpi-logic">Subset of D</small>
-          </article>
-          <article class="kpi data-kpi kpi-f">
-            <div class="kpi-title">
-              <b class="kpi-code">F</b>
-              <span>Data Cost</span>
+              <b class="kpi-code">Variable</b>
+              <span>External Variable</span>
             </div>
             <strong id="dataCostTotal">INR 0</strong>
-            <small class="kpi-logic">Subset of C</small>
+            <small class="kpi-logic">Usage-led external cost</small>
           </article>
-          <article class="kpi kpi-g">
+          <article class="kpi ptc-kpi summary-card">
             <div class="kpi-title">
-              <b class="kpi-code">G</b>
-              <span>Internal</span>
+              <b class="kpi-code">PTC</b>
+              <span>PTC</span>
             </div>
-            <strong id="internalTotal">INR 0</strong>
-            <small class="kpi-logic">Delivery split</small>
+            <strong id="ptcTotal">INR 0</strong>
+            <small class="kpi-logic">Bill-backed pass-through items</small>
           </article>
-          <article class="kpi kpi-h">
-            <div class="kpi-title">
-              <b class="kpi-code">H</b>
-              <span>External</span>
-            </div>
-            <strong id="externalNatureTotal">INR 0</strong>
-            <small class="kpi-logic">Cost split</small>
-          </article>
-        </div>
-
-        <div class="chart-grid">
-          <section class="chart-panel split-panel">
-            <div class="section-head">
-              <h2>Internal vs External</h2>
-            </div>
-            <div class="split-chart">
-              <div id="splitDonut" class="donut">
-                <span>Total</span>
-                <strong id="splitCenterTotal">INR 0</strong>
-              </div>
-              <div id="splitLegend" class="legend"></div>
-            </div>
-            <div id="splitBreakdown" class="split-breakdown"></div>
-          </section>
         </div>
       </section>
 
-      <section class="workspace-panel">
-        <nav class="tabs" aria-label="Model sections">
-          <button class="tab active" data-tab="home">Home</button>
-          <button class="tab" data-tab="components">Components</button>
-          <button class="tab" data-tab="rates">Rate Card</button>
-          <button class="tab" data-tab="fte">FTE Costing</button>
-          <button class="tab" data-tab="assumptions">Assumptions</button>
-          <button class="tab" data-tab="masters">Masters</button>
-        </nav>
-
-        <section id="tab-home" class="tab-panel active">
-          <div class="home-hero">
-            <div>
-              <p class="eyebrow">PriceDeskLY workspace</p>
-              <h2>Build defensible RWE project pricing from editable scope, rates, assumptions, and workforce effort.</h2>
-            </div>
-            <div class="home-actions">
-              <button class="primary-button compact" type="button" data-go-tab="components">Open model</button>
-              <button class="secondary-button" type="button" data-go-tab="fte">FTE costing</button>
-            </div>
+      <section id="page-home" class="page-view active home-layout">
+        <section class="inputs-panel" aria-label="Inputs">
+          <div class="panel-title">
+            <h2>Inputs</h2>
+            <span id="scopeMode">Standard scope</span>
           </div>
-          <div class="home-grid">
-            <article>
-              <span>Scope logic</span>
-              <strong>Dropdown-driven components</strong>
-              <p>Project type mapping selects the right component set without hardcoded project totals.</p>
-            </article>
-            <article>
-              <span>Pricing engine</span>
-              <strong>Editable assumptions</strong>
-              <p>Complexity, follow-up, training, review, and risk multipliers flow into live totals.</p>
-            </article>
-            <article>
-              <span>Workforce costing</span>
-              <strong>Role × hourly rate × hours</strong>
-              <p>FTE effort can be included in the internal conduct cost and dashboard totals.</p>
-            </article>
-          </div>
+          <div id="inputGrid" class="input-grid"></div>
         </section>
 
-        <section id="tab-components" class="tab-panel">
+        <section class="home-overview">
+          <section class="chart-panel home-chart-panel">
+            <div class="section-head home-chart-head">
+              <div>
+                <h2>Commercial Mix</h2>
+                <span>Home shows scope and topline pricing. Use Calculation for line-item mechanics.</span>
+              </div>
+            </div>
+            <div class="split-chart home-split-chart">
+              <div id="homeMixSummary" class="home-mix-summary"></div>
+              <div class="home-donut-stack">
+                <div id="splitDonut" class="donut">
+                  <span>Total</span>
+                  <strong id="splitCenterTotal">INR 0</strong>
+                </div>
+                <div id="splitLegend" class="legend"></div>
+              </div>
+            </div>
+            <div id="homeScopeTables" class="home-scope-tables"></div>
+          </section>
+        </section>
+      </section>
+
+      <section id="page-calculation" class="page-view calculation-layout">
+        <section class="workspace-panel calculation-workspace">
+          <nav class="tabs" aria-label="Calculation sections">
+            <button class="tab active" data-tab="components">Components</button>
+            <button class="tab" data-tab="rates">Rate Card</button>
+            <button class="tab" data-tab="fte">FTE Costing</button>
+            <button class="tab" data-tab="assumptions">Assumptions</button>
+            <button class="tab" data-tab="masters">Masters</button>
+          </nav>
+<section id="tab-components" class="tab-panel">
           <div class="section-head component-toolbar">
             <div class="title-action">
               <button
@@ -253,7 +187,7 @@
                 −
               </button>
               <div>
-                <h2>Selected Components</h2>
+                <h2>Component Selection</h2>
                 <span id="selectedCount">0 components</span>
               </div>
             </div>
@@ -262,7 +196,7 @@
           <div id="componentBucketFilters" class="bucket-filter-row" aria-label="Prioritize components by bucket"></div>
           <div id="componentsBody" class="collapsible-body">
             <div class="table-wrap">
-              <table>
+              <table class="components-table">
                 <thead>
                   <tr>
                     <th>Include</th>
@@ -272,6 +206,9 @@
                     <th>Quantity</th>
                     <th>Unit Rate</th>
                     <th>Multiplier</th>
+                    <th>Base Cost</th>
+                    <th>Margin %</th>
+                    <th>Profit</th>
                     <th>Total</th>
                     <th>Nature</th>
                   </tr>
@@ -292,13 +229,15 @@
             <span id="rateCount">0 rates</span>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="rates-table">
               <thead>
                 <tr>
                   <th>Component</th>
                   <th>Bucket</th>
                   <th>Basis</th>
                   <th>Unit Rate</th>
+                  <th>Applied Margin %</th>
+                  <th>Margin Type</th>
                   <th>Nature</th>
                 </tr>
               </thead>
@@ -323,22 +262,23 @@
           </div>
           <div class="fte-kpi-grid">
             <article class="kpi grand">
-              <span>Total FTE Cost</span>
+              <span>Commercial FTE Total</span>
               <strong id="fteTotalCost">INR 0</strong>
+            </article>
+            <article class="kpi">
+              <span>Base FTE Cost</span>
+              <strong id="fteBaseCost">INR 0</strong>
             </article>
             <article class="kpi">
               <span>Total Hours</span>
               <strong id="fteTotalHours">0</strong>
             </article>
             <article class="kpi">
-              <span>Blended Hourly Rate</span>
-              <strong id="fteBlendedRate">INR 0</strong>
-            </article>
-            <article class="kpi">
-              <span>Highest Cost Role</span>
-              <strong id="fteTopRole">-</strong>
+              <span>FTE Profit</span>
+              <strong id="fteProfitTotal">INR 0</strong>
             </article>
           </div>
+          <p class="fte-margin-note" id="fteMarginNote">Fixed profitability is applied to FTE workforce.</p>
           <div class="fte-workspace">
             <div class="table-wrap fte-table-wrap">
               <table class="fte-table">
@@ -347,7 +287,8 @@
                     <th>Role</th>
                     <th>Hourly Rate</th>
                     <th>Hours Needed</th>
-                    <th>FTE Cost</th>
+                    <th>Base Cost</th>
+                    <th>Commercial Total</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -385,11 +326,21 @@
               <div id="reviewRows" class="assumption-table"></div>
             </section>
             <section>
+              <h2>Form Sizing</h2>
+              <p class="section-note">Used by all components priced on a Per Form basis.</p>
+              <div id="formSizingRows" class="assumption-table"></div>
+            </section>
+            <section>
               <h2>Risk</h2>
               <label class="field">
                 <span>Risk Multiplier</span>
                 <input id="riskMultiplier" type="number" min="0" step="0.05" />
               </label>
+            </section>
+            <section>
+              <h2>Commercial Margin</h2>
+              <p class="section-note">Use only two commercial percentages: one for Fixed cost and one for Variable cost. PTC has no profit margin.</p>
+              <div id="commercialMarginRows" class="assumption-table"></div>
             </section>
             <section>
               <h2>Scope Qualifiers</h2>
@@ -432,6 +383,7 @@
           </div>
         </section>
       </section>
+      </section>
     </main>
     </div>
 
@@ -451,19 +403,19 @@
         <div class="definition-grid">
           <article>
             <h3>Grand Total</h3>
-            <p>Total formula-driven commercial value from setup, hard external costs, conduct, pass-through costs, and included FTE workforce cost.</p>
+            <p>Total formula-driven commercial value from setup, hard external costs, conduct, pass-through costs, included FTE workforce cost, and configured profit margin.</p>
           </article>
           <article>
             <h3>Fixed Cost Total</h3>
-            <p>Total commercial value excluding pass-through cost components, while retaining setup, hard external, conduct, and included FTE workforce cost.</p>
+            <p>Total commercial value excluding pass-through cost components, while retaining setup, hard external, conduct, included FTE workforce cost, and configured profit margin.</p>
           </article>
           <article>
             <h3>Setup</h3>
             <p>One-time design, planning, configuration, framework, material, and activation effort before full project execution.</p>
           </article>
           <article>
-            <h3>Hard External</h3>
-            <p>External project costs such as site, ethics, data access, platform, or third-party charges that are not internal delivery effort.</p>
+            <h3>Fixed External</h3>
+            <p>Fixed external line items included inside the Fixed commercial total. This replaces the old hard external terminology on the dashboard.</p>
           </article>
           <article>
             <h3>Conduct</h3>
@@ -474,37 +426,41 @@
             <p>Role-based effort calculated as hourly rate multiplied by hours needed, with an option to include it in dashboard totals.</p>
           </article>
           <article>
-            <h3>PTC Component</h3>
-            <p>Pass Through Cost items billed separately or transparently, driven by editable PTC rates, quantity drivers, markup, and contingency.</p>
+            <h3>PTC</h3>
+            <p>Pass Through Cost items billed separately or transparently, driven by editable PTC rates, quantity drivers, markup, and contingency. Bill-backed items such as travel, food, lodging, and similar reimbursable charges should sit in PTC.</p>
           </article>
           <article>
-            <h3>Data Cost</h3>
-            <p>Subset of Pass Through Cost for data cost assumptions, typically calculated from records or patients multiplied by the data unit rate.</p>
+            <h3>External Variable</h3>
+            <p>Standalone variable external cost, usually data-cost-led or usage-based vendor cost. Switch it between per patient and per record in Inputs. It sits outside PTC and outside the Fixed commercial total.</p>
           </article>
           <article>
-            <h3>Internal</h3>
+            <h3>Internal Delivery</h3>
             <p>Costs tagged as internal delivery effort, including included FTE workforce cost when the FTE toggle is enabled.</p>
           </article>
           <article>
-            <h3>External</h3>
-            <p>Costs tagged as external, including hard external charges and pass-through cost components.</p>
+            <h3>Commercial Split</h3>
+            <p>Dashboard grouping is kept to three commercial buckets only: Fixed, External Variable, and PTC.</p>
           </article>
           <article>
             <h3>Cost by Bucket</h3>
             <p>Bar view comparing setup, hard external costs, conduct, and pass-through costs for the selected project type and assumptions.</p>
           </article>
           <article>
-            <h3>Internal vs External</h3>
-            <p>Split view showing how the commercial total is distributed across internal delivery effort and external cost items.</p>
+            <h3>Fixed / External Variable / PTC</h3>
+            <p>Split view showing how the commercial total is distributed across fixed scope, variable external cost, and PTC billed items.</p>
           </article>
           <article>
             <h3>Risk Multiplier</h3>
             <p>Editable commercial adjustment applied to eligible internal service components to reflect delivery risk, uncertainty, or scope sensitivity.</p>
           </article>
+          <article>
+            <h3>Commercial Margin</h3>
+            <p>Profitability is factored as Profit = Base Cost × Margin %. Total = Base Cost + Profit. Use two percentages only: Profitability on Fixed and Profitability on Variable. PTC has no profit margin. FTE uses the Fixed profitability percentage.</p>
+          </article>
         </div>
       </section>
     </div>
 
-    <script src="app.js?v=20260421-26"></script>
+    <script src="app.js?v=20260520-11"></script>
   </body>
 </html>
